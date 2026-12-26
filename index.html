@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="background"></div>
+
+  <main class="dashboard">
+    <header>
+      <div>
+        <p class="eyebrow">MANAGEMENT SYSTEM</p>
+        <h1>Weekly Tracker<span>.</span></h1>
+        <p class="subtitle">Your weekly records, beautifully organized.</p>
+      </div>
+      <div class="week-badge">✦ WEEKLY</div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span>Total Entries</span>
+        <h2 id="total">0</h2>
+      </div>
+      <div class="stat-card">
+        <span>Total People</span>
+        <h2 id="people">0</h2>
+      </div>
+      <div class="stat-card">
+        <span>Current Week</span>
+        <h2 id="week">01</h2>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Weekly Register</h2>
+          <p>Manage your daily entries</p>
+        </div>
+        <button onclick="changeWeek(-1)">←</button>
+        <button onclick="changeWeek(1)">→</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>DAY</th>
+              <th>MORNING</th>
+              <th>EVENING</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Attendance</h2>
+      <form id="entryForm">
+        <input id="personName" placeholder="Enter person's name" required>
+        <select id="day">
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+          <option>Saturday</option>
+          <option>Sunday</option>
+        </select>
+        <select id="slot">
+          <option value="morning">Morning</option>
+          <option value="evening">Evening</option>
+        </select>
+        <input id="quantity" type="number" min="1" placeholder="Quantity" required>
+        <button class="submit-btn" type="submit">+ Add Entry</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
